@@ -50,8 +50,12 @@ jobs:
         run: sudo apt-get update && sudo apt-get install -y musl-tools
 
       - name: Install native TLS development files
-        if: runner.os == 'Linux' && matrix.target != 'x86_64-unknown-linux-musl'
+        if: runner.os == 'Linux'
         run: sudo apt-get update && sudo apt-get install -y libssl-dev pkg-config
+
+      - name: Generate exporter headers on host
+        if: matrix.target == 'x86_64-unknown-linux-musl'
+        run: make headers
 
       - name: Build core library
         run: cargo build --release --locked --target ${{ matrix.target }} -p otel-capi
