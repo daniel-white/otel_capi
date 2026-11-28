@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/daniel-white/otel_capi/compare/v0.3.0...v0.3.1) (2026-11-28)
+
+
+### Bug Fixes
+
+* pass repo to release-please workflow dispatch ([#5](https://github.com/daniel-white/otel_capi/issues/5)) ([eebc290](https://github.com/daniel-white/otel_capi/commit/eebc29047a5f89e8c5a9c56edd382a6aeb6009e0))
+
 ## [0.3.0](https://github.com/daniel-white/otel_capi/compare/v0.2.1...v0.3.0) (2026-11-28)
 
 
