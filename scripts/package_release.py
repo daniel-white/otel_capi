@@ -144,7 +144,13 @@ def main() -> None:
         (SHARED_LIBRARIES, "-shared"),
     )
     for libraries, suffix in variants:
-        stage = stage_tree(target_dir, version, args.target, libraries)
+        try:
+            stage = stage_tree(target_dir, version, args.target, libraries)
+        except SystemExit as exc:
+            if "no otel_capi libraries for this variant found" in str(exc):
+                print(f"skipping variant '{suffix or 'combined'}': {exc}")
+                continue
+            raise
         try:
             archive = create_archive(stage, out_dir, version, args.target, suffix)
             checksum = write_checksum(archive)
